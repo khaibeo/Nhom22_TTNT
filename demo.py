@@ -25,11 +25,11 @@ CLASS_MAPPING_FILE = BASE_DIR / "results" / "reports" / "class_mapping.json"
 CAMERA_INDEX = 0
 CAMERA_WIDTH = 640
 CAMERA_HEIGHT = 480
-DISPLAY_INTERVAL_MS = 30      # ~33 FPS hiển thị video
-DETECT_INTERVAL_SEC = 0.03    # Bám mặt nhanh (~25-30 lần/giây)
-INFER_INTERVAL_SEC = 0.15     # AI đoán cảm xúc (~6-7 lần/giây, nhẹ CPU)
-DETECT_SCALE = 0.5            # Thu nhỏ 50% khi tìm khuôn mặt để nhanh hơn ~4 lần
-BOX_SMOOTH_ALPHA = 0.45       # Làm mượt khung bám mặt (0.3 = rất mượt, 0.7 = bám rất sát)
+DISPLAY_INTERVAL_MS = 30      
+DETECT_INTERVAL_SEC = 0.03  
+INFER_INTERVAL_SEC = 0.15     
+DETECT_SCALE = 0.5            
+BOX_SMOOTH_ALPHA = 0.45      
 SMOOTHING_WINDOW = 5
 
 MODEL_FILES = {
@@ -72,10 +72,9 @@ class EmotionWebcamApp:
         self.latest_frame = None
         self.frame_counter = 0
 
-        # Tách riêng vị trí khung mặt và nhãn cảm xúc để khung bám mặt mượt độc lập với AI
-        self.latest_faces = []        # [(x1, y1, x2, y2), ...]
+        self.latest_faces = []       
         self.smooth_primary_box = None
-        self.last_primary_label = ""  # Nhãn của khuôn mặt lớn nhất (từ luồng AI)
+        self.last_primary_label = ""
 
         self.camera_thread = None
         self.detect_thread = None
